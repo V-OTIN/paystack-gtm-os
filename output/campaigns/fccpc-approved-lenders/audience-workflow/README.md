@@ -8,6 +8,7 @@ Clay workspace: Valentine's Workspace. Audience: Companies (45 W1 lenders). Deli
 
 - [build-summary.md](build-summary.md): every step in plain English, plus the result, funnel, cost and lessons
 - [loom-script.md](loom-script.md): the 4-minute walkthrough script
+- [loom-qa.md](loom-qa.md): likely questions and short answers, to prepare for the Loom
 - [classify-gateway-route.py](classify-gateway-route.py): the workflow's code step (gateway, route and cell)
 
 ## Audience criteria, in one sentence

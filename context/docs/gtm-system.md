@@ -242,7 +242,7 @@ Default cadence (INFERRED; set per workflow in its spec):
 |---|---|
 | Account already in HubSpot? | Yes: update, do not duplicate; check owner before outreach. No: create |
 | Account owned by a Paystack rep or is a customer? | Yes: do not sequence; notify owner. No: continue |
-| Lifecycle stage (INFERRED design) | Prospect (in sequence) → Engaged (replied) → Meeting booked → Opportunity → Won / Lost, with Lost reason |
+| Lifecycle stage | HubSpot defaults: Lead (in sequence) → MQL (fit + Interested reply, Workflow 1) → SQL (sales confirms) → Opportunity (deal created, Workflow 2) → Customer. Pipeline Paystack Lenders (W1): Discovery held → Technical evaluation → Commercials → Compliance and activation → Closed won / lost. Full design: [crm-design.md](../crm/crm-design.md) |
 | Deal lost? | Store reason (price, competitor, timing, no fit); reason feeds step 11 |
 
 Required properties: signal type, signal date, workflow W #, segment, Matrix 1 cell, persona, product angle, displacement flag, readiness tier, reply class, objection type, disqualify reason.

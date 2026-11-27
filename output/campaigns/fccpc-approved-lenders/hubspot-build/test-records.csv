@@ -1,0 +1,5 @@
+First Name,Last Name,Email,Job Title,Lifecycle Stage,W1 Persona,ICP fit,ICP reason,Company name,Contact Company Name,Company Domain Name,FCCPC S/N,W1 Route,W1 Gateway status,W1 Cell
+Test,Letshego CTO,test.letshego@example.com,Chief Technology Officer,Lead,Champion,Meets criteria,"FCCPC approved lender, verified domain, no gateway on site (cell D), CTO is the champion",Letshego,Letshego,letshego.com,3,Ready for review,none_detected,D
+Test,Creditville CTO,test.creditville@example.com,Chief Technology Officer,Lead,Champion,Doesn't meet criteria,Paystack already on the lender's site (exclusion X1),Creditville,Creditville,creditville.ng,38,Drop: already on Paystack,paystack,
+Test,Secucash CTO,test.secucash@example.com,Chief Technology Officer,Lead,Champion,Needs review,"No website data from BuiltWith, gateway unknown: check the site by hand",Secucash,Secucash,secucash.vip,24,Needs research,no_data,
+Test,Branch Country Manager,test.branch@example.com,Country Manager,Customer,Economic buyer,Doesn't meet criteria,Named Paystack customer (W1 exclusion list),Branch International,Branch International,branch.co,29,,,

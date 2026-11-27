@@ -25,6 +25,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - [context/messaging/messaging.md](context/messaging/messaging.md): core message, four pillars with proof, persona angles, words to use and avoid
 - [context/brand-kit/brand.md](context/brand-kit/brand.md): tone of voice and verbatim key phrases from Paystack's copy
 - [context/docs/case-studies.md](context/docs/case-studies.md): every customer story in the research (customer, size, industry, problem, result, quote, source)
+- [context/crm/crm-design.md](context/crm/crm-design.md): HubSpot CRM design (lifecycle stages, Paystack Lenders pipeline, property dictionary, ICP fit rule, two workflows, test plan)
 - [context/messaging/facts.md](context/messaging/facts.md): authorized copy facts (sender, locked value prop, approved claims, Renmoney as the only proof name, bans, CTA ladder). Approved for the bootcamp, not by Paystack
 
 ### Campaigns
@@ -35,6 +36,8 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - [output/campaigns/fccpc-approved-lenders/clay-build/exclusions.csv](output/campaigns/fccpc-approved-lenders/clay-build/exclusions.csv): W1 exclusions list for Clay import (competitors and named customers, with domains)
 - [output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md](output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md): Week 2B build (Companies audience, 5 segments, gateway-check workflow, test results, cost, Build Log text), with [loom-script.md](output/campaigns/fccpc-approved-lenders/audience-workflow/loom-script.md) and the routing code [classify-gateway-route.py](output/campaigns/fccpc-approved-lenders/audience-workflow/classify-gateway-route.py)
 
+- [output/campaigns/fccpc-approved-lenders/hubspot-build/README.md](output/campaigns/fccpc-approved-lenders/hubspot-build/README.md): Week 3 HubSpot build (pipeline, Interested reply → MQL and SQL → deal workflows), with [hubspot-build-guide.md](output/campaigns/fccpc-approved-lenders/hubspot-build/hubspot-build-guide.md), [test-records.csv](output/campaigns/fccpc-approved-lenders/hubspot-build/test-records.csv) and [build-log-text.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-log-text.md); plain-English [build-summary.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-summary.md); screenshots in Google Drive
+
 ### Knowledge base (from the GTM Starter Kit)
 - [knowledge-base/playbooks/signal-matrix-framework.md](knowledge-base/playbooks/signal-matrix-framework.md): how to build the signal matrix
 - [knowledge-base/playbooks/workflow-anatomy.md](knowledge-base/playbooks/workflow-anatomy.md): workflow layers and the Mother Intent Catalog
@@ -44,8 +47,8 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - `knowledge-base/learnings/`: empty until campaigns run
 
 ### Operating files
-- [weekly-priorities/2026-W45.md](weekly-priorities/2026-W45.md), [weekly-priorities/2026-W46.md](weekly-priorities/2026-W46.md), [weekly-priorities/2026-W47.md](weekly-priorities/2026-W47.md): weekly goals
-- [work-log/2026-W45.md](work-log/2026-W45.md), [work-log/2026-W46.md](work-log/2026-W46.md), [work-log/2026-W47.md](work-log/2026-W47.md): change logs
+- [weekly-priorities/2026-W45.md](weekly-priorities/2026-W45.md), [weekly-priorities/2026-W46.md](weekly-priorities/2026-W46.md), [weekly-priorities/2026-W47.md](weekly-priorities/2026-W47.md), [weekly-priorities/2026-W48.md](weekly-priorities/2026-W48.md): weekly goals
+- [work-log/2026-W45.md](work-log/2026-W45.md), [work-log/2026-W46.md](work-log/2026-W46.md), [work-log/2026-W47.md](work-log/2026-W47.md), [work-log/2026-W48.md](work-log/2026-W48.md): change logs
 - [README.md](README.md): repo overview
 - [.claude/settings.json](.claude/settings.json): project settings (Miro plugin enabled)
 - `meetings/`: empty
@@ -57,6 +60,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 ## How this folder works
 - `context/icp/`: ICP, personas and signal matrix. Read before any targeting, list building or copy.
 - `context/positioning/`: value proposition, positioning and competitors. Read before writing any messaging.
+- `context/crm/`: HubSpot CRM design. Read before changing HubSpot or anything that writes to it.
 - `context/messaging/`: core message, pillars and approved facts. Read before writing copy.
 - `context/brand-kit/`: tone of voice and key phrases. Read before writing copy.
 - `context/docs/research/`: raw facts about Paystack, each with a source. Read when you need evidence. Never put conclusions here.

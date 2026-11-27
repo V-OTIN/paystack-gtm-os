@@ -15,3 +15,4 @@ node_modules/
 
 # W1 exclusions list (company names and domains, no people) is safe to commit
 !output/campaigns/fccpc-approved-lenders/clay-build/exclusions.csv
+!output/campaigns/fccpc-approved-lenders/hubspot-build/test-records.csv
