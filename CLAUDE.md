@@ -39,6 +39,13 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 
 - [output/campaigns/fccpc-approved-lenders/hubspot-build/README.md](output/campaigns/fccpc-approved-lenders/hubspot-build/README.md): Week 3 HubSpot build (pipeline, Interested reply → MQL and SQL → deal workflows), with [hubspot-build-guide.md](output/campaigns/fccpc-approved-lenders/hubspot-build/hubspot-build-guide.md), [test-records.csv](output/campaigns/fccpc-approved-lenders/hubspot-build/test-records.csv) and [build-log-text.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-log-text.md); plain-English [build-summary.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-summary.md) (Google Doc copy "Week 3 Explainer"); screenshots in Google Drive
 
+### n8n
+- [n8n/CLAUDE.md](n8n/CLAUDE.md): rules for building n8n workflows here (read before building or changing a workflow)
+- [n8n/wireframe.md](n8n/wireframe.md): wireframe card and routing rule for the Week 4 build
+- [n8n/build-log-text.md](n8n/build-log-text.md): Week 4 Build Log text with GitHub links
+- [n8n/clay-to-sheet.json](n8n/clay-to-sheet.json): Week 4 build (Clay Contacts row → fit_score check → hot, other or review → Leads tab)
+- [n8n/paystack-replies.json](n8n/paystack-replies.json): Week 4 build-along workflow (practice) (webhook → classify reply → route → Google Sheets tabs, Slack alerts, HubSpot contact)
+
 ### Knowledge base (from the GTM Starter Kit)
 - [knowledge-base/playbooks/signal-matrix-framework.md](knowledge-base/playbooks/signal-matrix-framework.md): how to build the signal matrix
 - [knowledge-base/playbooks/workflow-anatomy.md](knowledge-base/playbooks/workflow-anatomy.md): workflow layers and the Mother Intent Catalog
@@ -51,7 +58,8 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - [weekly-priorities/2026-W45.md](weekly-priorities/2026-W45.md), [weekly-priorities/2026-W46.md](weekly-priorities/2026-W46.md), [weekly-priorities/2026-W47.md](weekly-priorities/2026-W47.md), [weekly-priorities/2026-W48.md](weekly-priorities/2026-W48.md): weekly goals
 - [work-log/2026-W45.md](work-log/2026-W45.md), [work-log/2026-W46.md](work-log/2026-W46.md), [work-log/2026-W47.md](work-log/2026-W47.md), [work-log/2026-W48.md](work-log/2026-W48.md): change logs
 - [README.md](README.md): repo overview
-- [.claude/settings.json](.claude/settings.json): project settings (Miro plugin enabled)
+- [.claude/settings.json](.claude/settings.json): project settings (Miro plugin and n8n-mcp-skills plugin enabled)
+- [.mcp.json](.mcp.json): project MCP servers (n8n-mcp docs/validation, telemetry off; n8n instance-level MCP for valthebuilder.app.n8n.cloud, OAuth)
 - `meetings/`: empty
 
 ### Tools
@@ -70,6 +78,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - `knowledge-base/learnings/`: what worked and what didn't. Read before planning a new campaign.
 - `meetings/`: meeting notes. Read when a task refers to a past conversation.
 - `output/campaigns/`: workflow specs and campaign outputs, one folder per campaign.
+- `n8n/`: n8n workflows. Read n8n/CLAUDE.md before building or changing a workflow.
 - `tools/`: tool notes and scripts. Read before using a tool.
 - `weekly-priorities/`: this week's goals, one file per ISO week. Read at the start of every session.
 - `work-log/`: a timestamped log of changes, one file per ISO week. Add to it after every change.
@@ -96,5 +105,5 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - Notion (claude.ai connector): where we publish finished docs; GitHub stays the source of truth. Published copy: [Paystack GTM OS](https://app.notion.com/p/416ca87d1d13813a9634f2ab607eb29c) (private draft page; mirrors `context/` and `output/`, raw research not published; republish after changes)
 - Clay: prospecting, enrichment, signals, Claygents (from Week 2). Official Clay plugin (clay@clay-plugins) and `clay` CLI installed 2026-11-15; skills load as clay:* (start with clay:clay)
 - HubSpot: CRM, pipeline and lifecycle (from Week 3)
-- n8n: automation layer (from Week 4)
+- n8n: automation layer (from Week 4). Workspace valthebuilder.app.n8n.cloud (trial: public API blocked). Two MCP servers in .mcp.json: `n8n` (n8n's built-in Instance-level MCP, OAuth, creates/edits/runs workflows) and `n8n-mcp` (czlonkowski/n8n-mcp, node docs and validation); n8n-mcp-skills plugin (czlonkowski/n8n-skills, 15 skills, load as n8n-mcp-skills:*) installed 2026-11-28
 - Helpers in tools/: rex (Clay API client), crawl4ai, agent-browser

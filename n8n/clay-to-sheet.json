@@ -1,0 +1,373 @@
+{
+  "name": "Paystack W1: Clay to Sheet",
+  "nodes": [
+    {
+      "id": "c69b7064-6f5d-4440-8e76-28bf047a511e",
+      "name": "Clay row in",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "0af5819b-fa73-4ab3-8c29-93c7fe7354fb",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clay-leads",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "notes": "Receives one Clay row as a POST to /webhook/clay-leads."
+    },
+    {
+      "id": "d1c054f4-0eb1-4a06-a7b3-29e5b906a86f",
+      "name": "Check fields and score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read the Clay row from the webhook body. Clay leaves empty cells out, so a missing key counts as empty.\nconst b = $json.body || $json;\nconst get = (k) => (b[k] === undefined || b[k] === null ? '' : String(b[k]).trim());\n\nconst row = {\n  first_name: get('first_name'),\n  last_name: get('last_name'),\n  job_title: get('job_title'),\n  company: get('company'),\n  email: get('email'),\n  linkedin_url: get('linkedin_url'),\n  fit_score: get('fit_score'),\n};\n\nlet route, reasons;\nconst missing = ['fit_score', 'email', 'company'].filter((k) => row[k] === '');\nif (missing.length > 0) {\n  route = 'review';\n  reasons = 'Missing: ' + missing.join(', ');\n} else {\n  const n = Number(row.fit_score);\n  if (!Number.isFinite(n) || n < 0 || n > 100) {\n    route = 'review';\n    reasons = 'fit_score is not a number from 0 to 100: ' + row.fit_score;\n  } else {\n    row.fit_score = n;\n    if (n >= 70) {\n      route = 'hot';\n      reasons = 'fit_score ' + n + ' is 70 or higher';\n    } else {\n      route = 'other';\n      reasons = 'fit_score ' + n + ' is below 70';\n    }\n  }\n}\n\nreturn { json: { ...row, route, reasons } };"
+      },
+      "notes": "Why Code: one step checks for missing fields, reads fit_score as a number and writes route and reasons."
+    },
+    {
+      "id": "52b0d615-1187-4ab1-83a5-2de0d06c3a8d",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "other"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "review"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Splits rows into hot, other and review."
+    },
+    {
+      "id": "caed0fa6-461b-44f7-aa22-9ccd0809a201",
+      "name": "Hot",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -160
+      ],
+      "parameters": {},
+      "notes": "Hot branch: fit_score 70 or higher."
+    },
+    {
+      "id": "8182d950-0e22-4dbb-b08f-58b12a515816",
+      "name": "Other",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {},
+      "notes": "Other branch: fit_score below 70."
+    },
+    {
+      "id": "b6746407-47b2-4149-b196-761e21f13812",
+      "name": "Review",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        160
+      ],
+      "parameters": {},
+      "notes": "Review branch: a field is missing or fit_score is not a number from 0 to 100."
+    },
+    {
+      "id": "d5fa1390-2948-4c97-8be6-210ae2d712bb",
+      "name": "Append to Leads tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1180,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "job_title": "={{ $json.job_title }}",
+            "company": "={{ $json.company }}",
+            "email": "={{ $json.email }}",
+            "linkedin_url": "={{ $json.linkedin_url }}",
+            "fit_score": "={{ $json.fit_score }}",
+            "route": "={{ $json.route }}",
+            "reasons": "={{ $json.reasons }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_title",
+              "displayName": "job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fit_score",
+              "displayName": "fit_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reasons",
+              "displayName": "reasons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Appends every row, with route and reasons, to the Leads tab."
+    }
+  ],
+  "connections": {
+    "Clay row in": {
+      "main": [
+        [
+          {
+            "node": "Check fields and score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check fields and score": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Hot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Other",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot": {
+      "main": [
+        [
+          {
+            "node": "Append to Leads tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Other": {
+      "main": [
+        [
+          {
+            "node": "Append to Leads tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review": {
+      "main": [
+        [
+          {
+            "node": "Append to Leads tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

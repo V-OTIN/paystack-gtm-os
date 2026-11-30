@@ -26,9 +26,14 @@
                       product, displacement?)                           │
                             │                                           │
                             ▼                                           │
- [6] Find people ──► [7] Find + verify emails ──► [8] Sequence          │
-     (persona per        (waterfall, verify,          (email +          │
-      segment)            catch-all rule)              LinkedIn)        │
+ [6] Find people ──► [7] Find + verify emails ──► n8n: score + route   │
+     (persona per        (waterfall, verify,        (hot / other /     │
+      segment)            catch-all rule)            review → Sheet)    │
+                                                         │              │
+                                                         ▼              │
+                                                    [8] Sequence        │
+                                                     (email +           │
+                                                      LinkedIn)         │
                                                          │              │
                                                          ▼              │
                          [10] CRM (HubSpot) ◄── [9] Reply handling      │
@@ -180,6 +185,37 @@ Every disqualify reason is stored, because the weekly loop reads it (step 11).
 | Verification result? | Valid: send. Catch-all: send only if the account is Ready now and volume per domain is low (INFERRED rule). Invalid or unknown: do not email; LinkedIn-only route |
 | Personal email domain (e.g. Gmail)? | Do not email (INFERRED: B2B outreach to work addresses only); LinkedIn-only |
 | Legal basis for cold email in Nigeria? | **Not researched.** Check the Nigeria data protection rules with legal before launch (open question) |
+
+---
+
+## Automation layer: n8n (Week 4, built 2026-11-30)
+
+| | |
+|---|---|
+| **What happens** | Each W1 Contacts row in Clay is sent to n8n, checked, scored and routed, then logged in a Google Sheet. This is the hand-off between step 7 (people with emails) and step 8 (the sequence) |
+| **Trigger** | Clay HTTP API column in the W1 Contacts table: POST, one row at a time, to the n8n webhook path `clay-leads`. Runs only when fit_score has a value |
+| **Input** | first_name, last_name, job_title, company, email, linkedin_url, fit_score |
+| **fit_score** | Free Clay formula: Send Ready? true = 85, Ready to Contact? true = 60, otherwise 30 (values set for the bootcamp build, not measured) |
+| **Routing rule** | fit_score of 70 or higher is **hot**, below 70 is **other**, and a row with a missing or unreadable fit_score, email or company goes to **review** (never scored on a guess) |
+| **Output** | Every row is appended to the Leads tab of the "Paystack W1 Leads" Google Sheet with route and reasons |
+| **Files** | [n8n/clay-to-sheet.json](../../n8n/clay-to-sheet.json) (workflow), [n8n/wireframe.md](../../n8n/wireframe.md) (card and rule), [n8n/CLAUDE.md](../../n8n/CLAUDE.md) (build rules) |
+
+| Route | What happens next |
+|---|---|
+| hot | Ready for step 8 (sequence). The sequencer is DECISION PENDING, so hot rows wait in the Sheet for now |
+| other | Kept in the Sheet; not sequenced this round |
+| review | A person checks the row: usually a missing email, which goes back to step 7 or to a LinkedIn-only route |
+
+| Failure | Handling |
+|---|---|
+| Empty Clay cell | Clay leaves the key out of the body ("Remove empty values"); n8n treats it as empty and routes to review with the reason (e.g. "Missing: email"). The HTTP API body tags are not marked required, so Clay still sends the row |
+| fit_score sent as text | Read as a number ("85" = 85); anything that is not a number from 0 to 100 goes to review |
+| Sheets error | The run fails and shows in n8n Executions; the Clay cell can be re-run |
+| Row sent twice | Appended twice (no de-duplication yet); run only empty rows in Clay |
+
+**Stack connection:** Clay (W1 Contacts) → n8n Cloud (webhook `clay-leads`, Code check, Switch) → Google Sheets (Leads tab). Tested 2026-11-30: 4 fake rows, then all 21 Contacts rows, every run succeeded.
+
+**Not built yet:** error alert, Runs audit tab, hot rows to a sequencer or HubSpot. Reply triage for step 9 exists as a practice workflow ([n8n/paystack-replies.json](../../n8n/paystack-replies.json): keyword rules, Sheets, Slack, HubSpot contact), not yet live on real replies.
 
 ---
 

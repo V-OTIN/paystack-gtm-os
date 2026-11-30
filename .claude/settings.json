@@ -1,5 +1,14 @@
 {
+  "extraKnownMarketplaces": {
+    "n8n-mcp-skills": {
+      "source": {
+        "source": "github",
+        "repo": "czlonkowski/n8n-skills"
+      }
+    }
+  },
   "enabledPlugins": {
-    "miro@miro-ai": true
+    "miro@miro-ai": true,
+    "n8n-mcp-skills@n8n-mcp-skills": true
   }
 }
