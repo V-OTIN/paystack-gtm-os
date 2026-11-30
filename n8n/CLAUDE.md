@@ -14,6 +14,7 @@ Claude writes importable workflow JSON into this folder. I paste it into n8n mys
 - wireframe.md: the brief for clay-to-sheet.json. Read it first.
 - clay-to-sheet.json: Week 4 build (Clay row → score check → hot, other or review → Leads tab).
 - build-log-text.md: Week 4 Build Log text.
+- build-summary.md: Week 4 explained in plain English (Google Doc copy exists).
 - paystack-replies.json: Week 4 build-along (reply triage). Practice, not graded.
 
 ## Tools

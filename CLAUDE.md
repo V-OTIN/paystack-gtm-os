@@ -42,6 +42,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 ### n8n
 - [n8n/CLAUDE.md](n8n/CLAUDE.md): rules for building n8n workflows here (read before building or changing a workflow)
 - [n8n/wireframe.md](n8n/wireframe.md): wireframe card and routing rule for the Week 4 build
+- [n8n/build-summary.md](n8n/build-summary.md): Week 4 explained in plain English; Google Doc copy "Week 4 Explainer: Paystack W1 n8n Automation (plain English)"
 - [n8n/build-log-text.md](n8n/build-log-text.md): Week 4 Build Log text with GitHub links
 - [n8n/clay-to-sheet.json](n8n/clay-to-sheet.json): Week 4 build (Clay Contacts row → fit_score check → hot, other or review → Leads tab)
 - [n8n/paystack-replies.json](n8n/paystack-replies.json): Week 4 build-along workflow (practice) (webhook → classify reply → route → Google Sheets tabs, Slack alerts, HubSpot contact)
