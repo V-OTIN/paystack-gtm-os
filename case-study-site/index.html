@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Paystack's next lending customers the day they get licensed | GTM case study</title>
+<meta name="description" content="A signal-led outbound system for Paystack, built with Claude Code, Clay, HubSpot and n8n. Case study by Valentine Adegboyegun.">
+<meta property="og:title" content="Finding Paystack's next lending customers the day they get licensed">
+<meta property="og:description" content="A GTM engineering case study: FCCPC approvals as the signal, Clay for qualification, n8n for routing, HubSpot for the pipeline.">
+<meta property="og:image" content="assets/paystack-as-built.png">
+<style>
+:root{
+  --bg:#fafafa; --surface:#ffffff; --line:#e4e4e7; --ink:#18181b; --body:#3f3f46; --muted:#71717a;
+  --accent:#c2410c; --accent-soft:#fff1e8; --radius:14px;
+  --font: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c0c0e; --surface:#151518; --line:#2a2a30; --ink:#f4f4f5; --body:#c9c9cf; --muted:#9a9aa3; --accent:#fb8a4a; --accent-soft:#2a1a10; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-0.02em;margin:0}
+h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:20px}
+h3{font-size:19px;letter-spacing:-0.01em;margin-bottom:8px}
+p{margin:0 0 16px;max-width:66ch}
+section{padding:88px 0;border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;gap:26px;align-items:center}
+.navlinks a{color:var(--body);text-decoration:none;font-size:15px}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg)!important;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}
+@media (max-width:820px){ .navlinks a:not(.btn){display:none} }
+
+/* hero */
+.hero{padding:72px 0 64px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-0.035em;margin-bottom:22px}
+.hero .sub{font-size:20px;color:var(--body);max-width:44ch;margin-bottom:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 10px}
+.facts dl{margin:0}
+.facts div{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0;margin-bottom:0}
+.facts dt{font-size:13px;color:var(--muted);margin-bottom:2px}
+.facts dd{margin:0;color:var(--ink);font-weight:600}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:36px} }
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;margin-top:64px}
+.stat{padding:26px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:40px;color:var(--ink);letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:15px;color:var(--muted)}
+@media (max-width:820px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(2){border-right:0} .stat:nth-child(-n+2){border-bottom:1px solid var(--line)} }
+
+/* problem: narrow editorial column */
+.narrow{max-width:760px}
+.lead{font-size:22px;color:var(--ink);line-height:1.5;max-width:34ch;margin-bottom:24px}
+
+/* signal: split with reasons grid */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reason{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.reason.hl{background:var(--accent-soft);border-color:transparent}
+.reason p{font-size:15px;margin:0;color:var(--body)}
+.people{margin-top:28px;display:grid;gap:12px}
+.person{display:grid;grid-template-columns:150px 1fr;gap:16px;padding-top:12px;border-top:1px solid var(--line)}
+.person b{color:var(--ink)}
+@media (max-width:900px){ .split{grid-template-columns:1fr;gap:32px} }
+@media (max-width:520px){ .reasons{grid-template-columns:1fr} .person{grid-template-columns:1fr;gap:2px} }
+
+/* system: full-bleed board + stage timeline */
+.board{margin:8px 0 14px;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow:hidden}
+.board img{display:block;width:100%;height:auto}
+.caption{font-size:14px;color:var(--muted);margin-bottom:48px}
+.stages{display:grid;gap:0}
+.stage{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:28px 0;border-top:1px solid var(--line)}
+.stage .tools{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:6px}
+.stage ul{margin:0;padding-left:20px}
+.stage li{margin-bottom:8px}
+.stage li b{color:var(--ink)}
+@media (max-width:820px){ .stage{grid-template-columns:1fr;gap:12px} }
+
+/* build links */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.link{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;transition:border-color .2s, transform .2s cubic-bezier(.16,1,.3,1)}
+.link:hover{border-color:var(--accent);transform:translateY(-2px)}
+.link b{color:var(--ink);display:block;margin-bottom:4px}
+.link span{font-size:15px}
+.link em{font-style:normal;color:var(--accent);font-size:14px;font-weight:600;display:block;margin-top:10px}
+.shots{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:14px;color:var(--muted);padding:10px 14px}
+@media (max-width:720px){ .links{grid-template-columns:1fr} }
+
+/* funnel */
+.funnel{display:grid;gap:10px;margin:8px 0 40px}
+.frow{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center}
+.frow .label{font-size:15px;color:var(--body)}
+.bar{height:34px;border-radius:8px;background:var(--accent);display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;min-width:52px;width:var(--w)}
+.cost{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;margin-bottom:56px}
+.cost b{font-size:44px;color:var(--ink);letter-spacing:-0.03em;line-height:1}
+.cost p{margin:0;font-size:15px}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.lessons ul{margin:0;padding:0;list-style:none}
+.lessons li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.lessons li b{color:var(--ink)}
+@media (max-width:820px){ .frow{grid-template-columns:1fr;gap:6px} .lessons{grid-template-columns:1fr;gap:24px} .cost{grid-template-columns:1fr;gap:10px} }
+
+/* next */
+.next{counter-reset:n;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:0;padding:0;list-style:none}
+.next li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:20px 0;border-top:1px solid var(--line)}
+.next li::before{content:counter(n);font-family:var(--mono);color:var(--accent);font-weight:700;font-size:15px;padding-top:2px}
+.next li b{color:var(--ink);display:block}
+@media (max-width:820px){ .next{grid-template-columns:1fr} }
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--muted)}
+footer p{max-width:80ch}
+
+/* reveal: progressive enhancement, off for reduced motion */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Valentine Adegboyegun</a>
+    <div class="navlinks">
+      <a href="#problem">Problem</a>
+      <a href="#signal">Signal</a>
+      <a href="#system">System</a>
+      <a href="#results">Results</a>
+      <a class="btn" href="https://github.com/V-OTIN/paystack-gtm-os">View the repo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Finding Paystack's next lending customers the day they get licensed</h1>
+        <p class="sub">A signal-led outbound system that turns Nigeria's lender approvals into a qualified, routed pipeline.</p>
+        <div class="cta">
+          <a class="btn" href="#system">See the system</a>
+          <a class="btn ghost" href="https://miro.com/app/board/uXjVEOwCk1Y=/">Open the whiteboard</a>
+        </div>
+      </div>
+      <aside class="facts" aria-label="Project facts">
+        <dl>
+          <div><dt>Company</dt><dd>Paystack (payments, owned by Stripe)</dd></div>
+          <div><dt>Target</dt><dd>Nigerian mid-market and enterprise fintech</dd></div>
+          <div><dt>Signal</dt><dd>New FCCPC digital lender approvals</dd></div>
+          <div><dt>Stack</dt><dd>Claude Code, GitHub, Clay, HubSpot, n8n</dd></div>
+          <div><dt>Built</dt><dd>Nov to Dec 2026, Treford GTM Engineering Bootcamp</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="stats reveal" role="list">
+      <div class="stat" role="listitem"><b>526</b><span>approved lenders imported</span></div>
+      <div class="stat" role="listitem"><b>8</b><span>send-ready contacts</span></div>
+      <div class="stat" role="listitem"><b>21 of 21</b><span>rows routed by n8n</span></div>
+      <div class="stat" role="listitem"><b>75.1</b><span>Clay credits, end to end</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap narrow reveal">
+    <h2>The company and the problem</h2>
+    <p class="lead">The best time to sell payments to a lender is the week it gets licensed, before it picks a provider.</p>
+    <p>Paystack is a Lagos-founded payments company, owned by Stripe since October 2020. It helps businesses in Africa accept payments online and in person, pay out, bill recurrently and verify customers, with per-transaction pricing and no monthly fee. It is live in Nigeria, Ghana, Kenya, South Africa and Côte d'Ivoire. <a href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/docs/research/company.md">Source</a></p>
+    <p>Small businesses can start accepting payments on their own "in just 30 minutes", in Paystack's words, so they don't need outbound. Mid-market and enterprise companies do: bigger volumes, more stakeholders and an incumbent to displace. I scoped the system to Nigerian mid-market and enterprise.</p>
+    <p><b>The challenge:</b> reach the right companies at the moment they need payments infrastructure, without a sales team hand-checking hundreds of names.</p>
+  </div>
+</section>
+
+<section id="signal">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>ICP and signal</h2>
+      <p>I built a five-layer ICP from public research. Fintech scored 4 of 4 on evidence: a dedicated Paystack fintech page, 11 named Nigerian fintech customers including Renmoney, Carbon, FairMoney and PiggyVest, quotes tying Paystack to loan collections, payouts and KYC, and the most deal activity of any Nigerian sector in Q3 2026 (47 deals, $230.2M). <a href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/icp/icp.md">ICP</a></p>
+      <p>Every digital lender in Nigeria needs approval from the Federal Competition and Consumer Protection Commission (FCCPC). A newly approved lender has to start disbursing loans and collecting repayments, which is exactly what Paystack's collections and transfers products do.</p>
+      <div class="people">
+        <div class="person"><b>Champion</b><span>CTO or Head of Engineering, who owns the integration</span></div>
+        <div class="person"><b>Economic buyer</b><span>CEO, CFO or Head of Finance, who owns cost and risk. Contacted after the champion, not at the same time</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3>Why FCCPC approvals won</h3>
+      <p style="font-size:15px;color:var(--muted)">Top score of 17 out of 20 across 22 candidate signals on the <a href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/icp/signal-matrix.md">signal matrix</a>.</p>
+      <div class="reasons">
+        <div class="reason hl"><h3>Timely</h3><p>The approval is the moment of need.</p></div>
+        <div class="reason"><h3>Public and free</h3><p>A government register, 526 entries at the start.</p></div>
+        <div class="reason"><h3>Two-sided fit</h3><p>Lenders pay out loans and collect repayments.</p></div>
+        <div class="reason"><h3>Reusable</h3><p>The same registry pattern covers betting licences.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>The system</h2>
+      <p>Three stages, each with a written gate. Missing data always goes to review, so nothing is scored or emailed on a guess.</p>
+    </div>
+    <figure class="board reveal" style="margin-top:28px">
+      <a href="assets/paystack-as-built.png"><img src="assets/paystack-as-built.png" width="2355" height="1697" alt="Whiteboard of the Paystack W1 system as built: three rows covering signal to qualified lenders in Clay, people and emails in Clay, and routing and hand-off in n8n, Google Sheets and HubSpot, with counts at each step."></a>
+    </figure>
+    <p class="caption">The as-built whiteboard. The original design sits next to it on the <a href="https://miro.com/app/board/uXjVEOwCk1Y=/">Miro board</a>.</p>
+
+    <div class="stages">
+      <div class="stage reveal">
+        <div><h3>Signal to qualified lenders</h3><div class="tools">Clay tables, Audience, Workflow</div></div>
+        <ul>
+          <li><b>Context OS.</b> A GitHub repo holds the ICP, personas, positioning, signal matrix, approved facts and workflow spec. Claude Code reads it before building anything.</li>
+          <li><b>Register and exclusions.</b> The FCCPC register is imported into Clay. A Claygent finds each lender's website, and a lookup removes competitors and existing Paystack customers.</li>
+          <li><b>Gateway check.</b> A published Clay Workflow reads each lender's site with BuiltWith. A competitor's gateway means a displacement angle (cell C), no gateway means greenfield (cell D), Paystack means drop. New lenders are checked automatically.</li>
+        </ul>
+      </div>
+      <div class="stage reveal">
+        <div><h3>People, emails and the send gate</h3><div class="tools">Clay Contacts</div></div>
+        <ul>
+          <li><b>Two per lender.</b> Clay finds senior people. Formulas label each one as champion or economic buyer and keep the top one of each.</li>
+          <li><b>Email waterfall.</b> Several providers are tried in turn, and each result is validated.</li>
+          <li><b>Send gate.</b> The email must match the lender's real domain before a contact is send-ready.</li>
+        </ul>
+      </div>
+      <div class="stage reveal">
+        <div><h3>Automate, route and hand off</h3><div class="tools">n8n, Google Sheets, HubSpot</div></div>
+        <ul>
+          <li><b>Clay to n8n.</b> An HTTP API column posts each contact to an n8n webhook. A fit score of 70 or higher is hot, below 70 is other, and a missing email, company or score goes to review with the reason.</li>
+          <li><b>HubSpot.</b> A buyer-led pipeline (Discovery held, Technical evaluation, Commercials, Compliance and activation, Closed). An Interested reply with a good fit becomes an MQL with an owner and a next-morning task. SQL creates the deal.</li>
+          <li><b>Reply triage prototype.</b> An n8n workflow sorts replies into interested, unsubscribe or review, alerts Slack and creates the HubSpot contact.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2 class="reveal">The build</h2>
+    <div class="links">
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os"><b>Context OS</b><span>ICP, personas, positioning, signal matrix and the W1 workflow spec with approved copy (3 emails, 2 LinkedIn DMs).</span><em>GitHub repo</em></a>
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/clay-build/build-summary.md"><b>Clay tables</b><span>Exclusions, Lenders (526) and Contacts (21), with every gate as a free formula.</span><em>Build summary</em></a>
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md"><b>Clay Audience and Workflow</b><span>Segment "W1 · Lenders to enrich" and the published gateway check and routing workflow.</span><em>Build summary</em></a>
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/crm/crm-design.md"><b>HubSpot</b><span>Pipeline "Paystack Lenders (W1)", Interested reply to MQL, and SQL to deal.</span><em>CRM design</em></a>
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/n8n/clay-to-sheet.json"><b>n8n</b><span>"Paystack W1: Clay to Sheet" (published) and the reply triage prototype.</span><em>Workflow JSON</em></a>
+      <a class="link reveal" href="https://miro.com/app/board/uXjVEOwCk1Y=/"><b>Whiteboard</b><span>The Week 1 design and the system as built, side by side.</span><em>Miro board</em></a>
+    </div>
+    <!-- SCREENSHOTS: add figures here when ready (Clay Contacts, Audience and Workflow, HubSpot pipeline, n8n canvas, Leads Sheet) -->
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2 class="reveal">What worked and what broke</h2>
+    <p class="reveal">The real funnel from the first run, on a test batch of 45 lenders.</p>
+    <div class="funnel reveal" role="list">
+      <div class="frow" role="listitem"><span class="label">Lenders in the test batch</span><span class="bar" style="--w:100%">45</span></div>
+      <div class="frow" role="listitem"><span class="label">Passed company gates</span><span class="bar" style="--w:53.3%">24</span></div>
+      <div class="frow" role="listitem"><span class="label">Ready after the gateway check</span><span class="bar" style="--w:46.7%">21</span></div>
+      <div class="frow" role="listitem"><span class="label">People found (at 10 lenders)</span><span class="bar" style="--w:46.7%">21</span></div>
+      <div class="frow" role="listitem"><span class="label">Ready to contact</span><span class="bar" style="--w:26.7%">12</span></div>
+      <div class="frow" role="listitem"><span class="label">Emails found</span><span class="bar" style="--w:22.2%">10</span></div>
+      <div class="frow" role="listitem"><span class="label">Send-ready</span><span class="bar" style="--w:17.8%">8</span></div>
+    </div>
+    <div class="cost reveal">
+      <b>75.1</b>
+      <p>Clay credits in total. Week 2 tables 52.1 (Claygent 7.3, BuiltWith 23, company enrichment 7, email waterfall 14.8) and the Week 2B Audience Workflow 23. Formulas, lookups, HubSpot and n8n cost nothing. All 21 contacts then went through n8n: 8 hot, 2 other, 11 review.</p>
+    </div>
+    <div class="lessons">
+      <div class="reveal">
+        <h3>What worked</h3>
+        <ul>
+          <li><b>Test small, then scale.</b> Every paid column ran on a few rows first. One careless "run all" would have cost about 980 credits.</li>
+          <li><b>Gates beat guesses.</b> 11 contacts without emails sit in review with the reason, instead of being lost or guessed.</li>
+          <li><b>Exclusions paid off at once.</b> They caught a Paystack customer and a Paystack-owned company before any outreach. The gateway check caught two more lenders already on Paystack.</li>
+          <li><b>Tables to test, Audiences to run.</b> The table logic moved unchanged into a published workflow that qualifies next month's lenders on its own.</li>
+          <li><b>Claude Code as the builder.</b> It wrote the specs, Clay guides, n8n JSON and CRM design from the Context OS, and validated each workflow before import.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>What broke, and the fix</h3>
+        <ul>
+          <li><b>The AI guessed.</b> Claygent called a dead domain "high confidence". Tighter prompt plus a manual override column.</li>
+          <li><b>Booleans stored as text.</b> Clay kept true and false as text. Every formula now compares to the word "true".</li>
+          <li><b>Rows silently skipped.</b> Clay skipped contacts with an empty email. Only fit_score is required now, so n8n sees them and routes them to review.</li>
+          <li><b>n8n couldn't find the Sheet tab.</b> A typed name in "From list" mode. Switched to "By Name".</li>
+          <li><b>A manual edit undid an automation.</b> Re-enrolment was off in HubSpot, so no duplicate deal was made.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2 class="reveal">What I'd do next</h2>
+    <ol class="next reveal">
+      <li><span><b>Launch the sequence</b>Pick a sequencer, load the 8 send-ready contacts with the approved copy, and run an inbox placement test first.</span></li>
+      <li><span><b>Make the signal always-on</b>A monthly n8n job snapshots the FCCPC register and sends only new names to Clay.</span></li>
+      <li><span><b>Close the loop into HubSpot</b>Push hot rows in automatically, and let an AI reply classifier set the Reply class that triggers the MQL workflow.</span></li>
+      <li><span><b>Recover the review pile</b>Route the 11 contacts without an email to LinkedIn instead of dropping them.</span></li>
+      <li><span><b>Reuse the pattern</b>The same registry build covers betting licences (NLRC, LSLGA) with only the source changed.</span></li>
+      <li><span><b>Get the facts approved</b>The claims and the single proof name are approved for the bootcamp only. A real launch needs Paystack's sign-off.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built by Valentine Adegboyegun for the Treford GTM Engineering Bootcamp, Cohort 1. This is a bootcamp project about Paystack's outbound motion, not an official Paystack system or page, and Paystack has not approved its facts or copy. Contact data stays in Clay and is not shown here.</p>
+    <p><a href="https://github.com/V-OTIN/paystack-gtm-os">GitHub repo</a> &nbsp; <a href="https://miro.com/app/board/uXjVEOwCk1Y=/">Miro board</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<text x="3600" y="139" font-family="noto_sans" font-size="67" font-weight="bold" fill="#1a1a1a">Paystack W1 outbound system: as built (Weeks 1 to 4)</text>
+<textArea x="3600" y="169" width="2470" font-family="noto_sans" font-size="24" fill="#595959">Bootcamp build for Paystack's W1 play: newly FCCPC-approved Nigerian digital lenders. Real tools, real numbers. Not an official Paystack system.</textArea>
+<rect x="3640" y="259" width="2470" height="604.0" rx="12" fill="#f7f7f7" stroke="none" />
+<text x="4875" y="317" text-anchor="middle" font-family="noto_sans" font-size="33" font-weight="bold" fill="#1a1a1a">1  Week 1 to 2B: signal to qualified lenders (Clay tables, Audience and Workflow)</text>
+<rect x="3640" y="903.0" width="2470" height="535.5" rx="12" fill="#f7f7f7" stroke="none" />
+<text x="4875" y="961.0" text-anchor="middle" font-family="noto_sans" font-size="33" font-weight="bold" fill="#1a1a1a">2  Week 2: people, emails and the send gate (Clay Contacts)</text>
+<rect x="3640" y="1478.5" width="2470" height="683.0" rx="12" fill="#f7f7f7" stroke="none" />
+<text x="4875" y="1536.5" text-anchor="middle" font-family="noto_sans" font-size="33" font-weight="bold" fill="#1a1a1a">3  Week 3 and 4: automate, route and hand off (n8n, Google Sheets, HubSpot)</text>
+<rect id="1A" x="3700" y="474" width="300" height="140" data-shape="round_rectangle" fill="#6631d7" stroke="#6631d7" stroke-width="2" data-text-color="#ffffff" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;1A Context OS&lt;/b&gt;&lt;br&gt;ICP, signal matrix, W1 spec, approved copy" />
+<rect id="1B" x="4090" y="444" width="260" height="201" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;1B FCCPC register&lt;/b&gt;&lt;br&gt;• 526 approved lenders&lt;br&gt;• Imported as CSV&lt;br&gt;• Batch of 45" />
+<rect id="1C" x="4440" y="428" width="260" height="233" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;1C Website and exclusions&lt;/b&gt;&lt;br&gt;• Claygent finds the domain&lt;br&gt;• Lookup vs 11 exclusions" />
+<rect id="1D" x="4790" y="454" width="230" height="180" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="22" data-content="&lt;b&gt;1D Passes gates?&lt;/b&gt;" />
+<rect id="gdrop" x="4795" y="684" width="220" height="129" rx="12" data-shape="rectangle" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" data-text-color="#595959" data-font-family="noto_sans" data-font-size="19" data-content="&lt;b&gt;Drop&lt;/b&gt;&lt;br&gt;No site or excluded (21)" />
+<rect id="1E" x="5110" y="396" width="260" height="296" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;1E Audience and Workflow&lt;/b&gt;&lt;br&gt;• Segment: 24 lenders&lt;br&gt;• BuiltWith gateway check&lt;br&gt;• Published, runs on new lenders" />
+<rect id="1F" x="5460" y="454" width="230" height="180" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="22" data-content="&lt;b&gt;1F Gateway?&lt;/b&gt;" />
+<rect id="pdrop" x="5465" y="684" width="220" height="129" rx="12" data-shape="rectangle" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" data-text-color="#595959" data-font-family="noto_sans" data-font-size="19" data-content="&lt;b&gt;Drop&lt;/b&gt;&lt;br&gt;Already on Paystack (2)" />
+<rect id="1G" x="5780" y="359" width="260" height="170" rx="12" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;1G Cell C: competitor&lt;/b&gt;&lt;br&gt;Flutterwave on site (3)" />
+<rect id="1H" x="5780" y="559" width="260" height="170" rx="12" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;1H Cell D: none visible&lt;/b&gt;&lt;br&gt;No gateway found (18)" />
+<rect id="2A" x="5780" y="1050" width="260" height="140" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;2A Find people&lt;/b&gt;&lt;br&gt;21 people at 10 lenders" />
+<rect id="2B" x="5430" y="1003" width="260" height="233" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;2B Pick 2 per lender&lt;/b&gt;&lt;br&gt;• Champion: technical lead&lt;br&gt;• Economic buyer: CEO, CFO" />
+<rect id="2C" x="5110" y="1030" width="230" height="180" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="22" data-content="&lt;b&gt;2C Ready?&lt;/b&gt;" />
+<rect id="hold1" x="5115" y="1260" width="220" height="129" rx="12" data-shape="rectangle" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" data-text-color="#595959" data-font-family="noto_sans" data-font-size="19" data-content="&lt;b&gt;Hold&lt;/b&gt;&lt;br&gt;Not chosen or not ready (9)" />
+<rect id="2D" x="4760" y="1050" width="260" height="140" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;2D Work email waterfall&lt;/b&gt;&lt;br&gt;12 tried, 10 found" />
+<rect id="2E" x="4440" y="1030" width="230" height="180" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="22" data-content="&lt;b&gt;2E Domain OK?&lt;/b&gt;" />
+<rect id="hold2" x="4445" y="1260" width="220" height="129" rx="12" data-shape="rectangle" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" data-text-color="#595959" data-font-family="noto_sans" data-font-size="19" data-content="&lt;b&gt;Hold&lt;/b&gt;&lt;br&gt;Domain mismatch or no email (4)" />
+<rect id="2F" x="4090" y="1003" width="260" height="233" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;2F Send ready + fit_score&lt;/b&gt;&lt;br&gt;• 8 send ready&lt;br&gt;• Score: 85 send ready, 60 ready, 30 other" />
+<rect id="3A" x="3700" y="1700" width="260" height="201" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;3A Clay to n8n&lt;/b&gt;&lt;br&gt;• HTTP API column&lt;br&gt;• POST to webhook clay-leads&lt;br&gt;• 21 rows sent" />
+<rect id="3B" x="4050" y="1710" width="230" height="180" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="22" data-content="&lt;b&gt;3B Score?&lt;/b&gt;" />
+<rect id="3C" x="4370" y="1578" width="260" height="138" rx="12" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;3C Hot: 70 or higher&lt;/b&gt;&lt;br&gt;8 rows" />
+<rect id="3D" x="4370" y="1746" width="260" height="107" rx="12" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;3D Other: below 70&lt;/b&gt;&lt;br&gt;2 rows" />
+<rect id="3E" x="4370" y="1884" width="260" height="138" rx="12" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;3E Review: missing data&lt;/b&gt;&lt;br&gt;11 rows, no email" />
+<rect id="3F" x="4720" y="1730" width="260" height="140" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-content="&lt;b&gt;3F Leads Sheet&lt;/b&gt;&lt;br&gt;Every row with route and reasons" />
+<rect id="3G" x="5070" y="1700" width="260" height="201" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;3G Sequence&lt;/b&gt;&lt;br&gt;• Email + LinkedIn&lt;br&gt;• Copy approved&lt;br&gt;• Sequencer not chosen yet" />
+<rect id="3H" x="5420" y="1684" width="260" height="233" rx="12" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" data-text-color="#1a1a1a" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;3H Reply triage&lt;/b&gt;&lt;br&gt;• Interested, unsubscribe, review&lt;br&gt;• Slack alert, HubSpot contact&lt;br&gt;• Practice build" />
+<rect id="3I" x="5770" y="1820" width="300" height="201" data-shape="round_rectangle" fill="#6631d7" stroke="#6631d7" stroke-width="2" data-text-color="#ffffff" data-font-family="noto_sans" data-font-size="21" data-text-align="left" data-content="&lt;b&gt;3I HubSpot pipeline&lt;/b&gt;&lt;br&gt;• Interested reply to MQL&lt;br&gt;• SQL to deal: Paystack Lenders (W1)" />
+<rect x="3820" y="2030" width="434" height="36" rx="62" fill="#6631d7" stroke="#6631d7" stroke-width="2" data-text-color="#ffffff" data-font-family="noto_sans" data-font-size="17" data-font-weight="bold" data-content="Results and lessons update the Context OS" />
+<text x="6210" y="289" font-family="noto_sans" font-size="24" font-weight="bold" fill="#1a1a1a">Key</text>
+<rect x="6210" y="309" width="60" height="36" data-shape="round_rectangle" fill="#6631d7" stroke="#6631d7" stroke-width="2" />
+<text x="6290" y="335" font-family="noto_sans" font-size="20" fill="#595959">Start or review</text>
+<rect x="6210" y="361" width="60" height="36" data-shape="rectangle" fill="#dedaff" stroke="#8f7fee" stroke-width="2" />
+<text x="6290" y="387" font-family="noto_sans" font-size="20" fill="#595959">Step</text>
+<rect x="6210" y="413" width="60" height="36" data-shape="rhombus" fill="#fff6b6" stroke="#ffdc4a" stroke-width="2" />
+<text x="6290" y="439" font-family="noto_sans" font-size="20" fill="#595959">Decision</text>
+<rect x="6210" y="465" width="60" height="36" data-shape="rectangle" fill="#c6dcff" stroke="#659df2" stroke-width="2" />
+<text x="6290" y="491" font-family="noto_sans" font-size="20" fill="#595959">Branch or outcome</text>
+<rect x="6210" y="517" width="60" height="36" data-shape="rectangle" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" />
+<text x="6290" y="543" font-family="noto_sans" font-size="20" fill="#595959">Exit or fallback</text>
+<g data-group="">
+<rect x="3706" y="456" width="288" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/1H3p2Jb7qCm_Lekja6MD70TNcEkOn43Hz" x="3720" y="463" width="22" height="22" />
+<image href="https://lh3.googleusercontent.com/d/18gZYM4j-KI8qsNUrHk1z9QZxUvHNRvnu" x="3746" y="463" width="22" height="22" />
+<text x="3776" y="479" data-width="244" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Claude Code + GitHub</text>
+</g>
+<g data-group="">
+<rect x="4245" y="426" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="4259" y="432" width="22" height="22" />
+<text x="4289" y="448" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="4595" y="410" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="4609" y="416" width="22" height="22" />
+<text x="4639" y="432" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="5265" y="378" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="5279" y="385" width="22" height="22" />
+<text x="5309" y="401" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="5935" y="1032" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="5949" y="1038" width="22" height="22" />
+<text x="5979" y="1054" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="5585" y="985" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="5599" y="992" width="22" height="22" />
+<text x="5629" y="1008" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="4915" y="1032" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="4929" y="1038" width="22" height="22" />
+<text x="4959" y="1054" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="4245" y="985" width="99" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="4259" y="992" width="22" height="22" />
+<text x="4289" y="1008" data-width="81" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay</text>
+</g>
+<g data-group="">
+<rect x="3768" y="1682" width="186" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/17p9VTOfRU57ZcgMJoK6waiXiwp8fFMIM" x="3782" y="1688" width="22" height="22" />
+<image href="https://lh3.googleusercontent.com/d/15VWDwfJhdHviy-VnCqZkZO4DEFflmHEk" x="3808" y="1688" width="22" height="22" />
+<text x="3838" y="1704" data-width="142" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">Clay + n8n</text>
+</g>
+<g data-group="">
+<rect x="4722" y="1712" width="252" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/15VWDwfJhdHviy-VnCqZkZO4DEFflmHEk" x="4736" y="1719" width="22" height="22" />
+<text x="4766" y="1735" data-width="234" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">n8n + Google Sheets</text>
+</g>
+<g data-group="">
+<rect x="5585" y="1666" width="89" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/15VWDwfJhdHviy-VnCqZkZO4DEFflmHEk" x="5599" y="1672" width="22" height="22" />
+<text x="5629" y="1688" data-width="71" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">n8n</text>
+</g>
+<g data-group="">
+<rect x="5935" y="1802" width="129" height="36" rx="62" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" />
+<image href="https://lh3.googleusercontent.com/d/1SEB69b4BJiKnQqRjOFNUidiDFcDeCwrE" x="5949" y="1810" width="22" height="22" />
+<text x="5979" y="1826" data-width="111" font-family="noto_sans" font-size="16" font-weight="bold" fill="#1a1a1a">HubSpot</text>
+</g>
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1A" data-end="1B" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1B" data-end="1C" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1C" data-end="1D" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1D" data-end="1E" data-start-side="right" data-end-side="left" data-content="Yes" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1D" data-end="gdrop" data-start-side="bottom" data-end-side="top" data-content="No" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1E" data-end="1F" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1F" data-end="1G" data-start-side="right" data-end-side="left" data-content="Competitor" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1F" data-end="1H" data-start-side="right" data-end-side="left" data-content="None" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1F" data-end="pdrop" data-start-side="bottom" data-end-side="top" data-content="Paystack" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1G" data-end="2A" data-start-side="bottom" data-end-side="top" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="1H" data-end="2A" data-start-side="bottom" data-end-side="top" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2A" data-end="2B" data-start-side="left" data-end-side="right" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2B" data-end="2C" data-start-side="left" data-end-side="right" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2C" data-end="2D" data-start-side="left" data-end-side="right" data-content="Yes" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2C" data-end="hold1" data-start-side="bottom" data-end-side="top" data-content="No" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2D" data-end="2E" data-start-side="left" data-end-side="right" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2E" data-end="2F" data-start-side="left" data-end-side="right" data-content="Yes" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2E" data-end="hold2" data-start-side="bottom" data-end-side="top" data-content="No" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="2F" data-end="3A" data-start-side="left" data-end-side="top" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3A" data-end="3B" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3B" data-end="3C" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3B" data-end="3D" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3B" data-end="3E" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3C" data-end="3F" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3D" data-end="3F" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3E" data-end="3F" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3F" data-end="3G" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3G" data-end="3H" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#313131" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="3H" data-end="3I" data-start-side="right" data-end-side="left" />
+<line x1="0" y1="0" x2="1" y2="1" stroke="#6631d7" stroke-width="4" data-arrow="end" data-shape="elbowed" data-start="3I" data-end="1A" data-start-side="bottom" data-end-side="left" />
+</svg>

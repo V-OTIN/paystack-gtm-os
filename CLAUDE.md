@@ -14,6 +14,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - [context/docs/week1-build-summary.md](context/docs/week1-build-summary.md): Week 1 (Context OS) explained in plain English; Google Doc copy "Week 1 Explainer: Paystack Context OS (plain English)"
 - [context/docs/gtm-system.md](context/docs/gtm-system.md): end-to-end outbound system, step by step, with decisions, tools and four-pillar check
 - [diagrams/paystack-gtm-system.json](diagrams/paystack-gtm-system.json) and [.svg](diagrams/paystack-gtm-system.svg): flowchart spec and layout for the GTM system, drawn on the Miro board [Paystack GTM System](https://miro.com/app/board/uXjVEOwCk1Y=/)
+- [diagrams/paystack-as-built.json](diagrams/paystack-as-built.json) and [.svg](diagrams/paystack-as-built.svg): as-built system (Weeks 1 to 4, real numbers), drawn next to the Week 1 design on the same Miro board
 - [context/docs/research/company.md](context/docs/research/company.md): products, pricing, markets, funding, team, leadership
 - [context/docs/research/customers.md](context/docs/research/customers.md): named customers, industries, Wall of Love testimonials
 - [context/docs/research/competitors.md](context/docs/research/competitors.md): competitors and how each positions itself
@@ -39,6 +40,10 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 
 - [output/campaigns/fccpc-approved-lenders/hubspot-build/README.md](output/campaigns/fccpc-approved-lenders/hubspot-build/README.md): Week 3 HubSpot build (pipeline, Interested reply → MQL and SQL → deal workflows), with [hubspot-build-guide.md](output/campaigns/fccpc-approved-lenders/hubspot-build/hubspot-build-guide.md), [test-records.csv](output/campaigns/fccpc-approved-lenders/hubspot-build/test-records.csv) and [build-log-text.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-log-text.md); plain-English [build-summary.md](output/campaigns/fccpc-approved-lenders/hubspot-build/build-summary.md) (Google Doc copy "Week 3 Explainer"); screenshots in Google Drive
 
+### Case study (Week 5)
+- [output/case-study/paystack-w1-case-study.md](output/case-study/paystack-w1-case-study.md): GTM system case study draft (source for the landing page and the Google Doc copy "Week 5 Case Study: Paystack W1 GTM System (draft)")
+- [case-study-site/index.html](case-study-site/index.html): the case study landing page, live at https://paystack-gtm-case-study.vercel.app (Vercel project paystack-gtm-case-study; redeploy with `npx vercel deploy --prod` from case-study-site/)
+
 ### n8n
 - [n8n/CLAUDE.md](n8n/CLAUDE.md): rules for building n8n workflows here (read before building or changing a workflow)
 - [n8n/wireframe.md](n8n/wireframe.md): wireframe card and routing rule for the Week 4 build
@@ -56,8 +61,8 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 - `knowledge-base/learnings/`: empty until campaigns run
 
 ### Operating files
-- [weekly-priorities/2026-W45.md](weekly-priorities/2026-W45.md), [weekly-priorities/2026-W46.md](weekly-priorities/2026-W46.md), [weekly-priorities/2026-W47.md](weekly-priorities/2026-W47.md), [weekly-priorities/2026-W48.md](weekly-priorities/2026-W48.md): weekly goals
-- [work-log/2026-W45.md](work-log/2026-W45.md), [work-log/2026-W46.md](work-log/2026-W46.md), [work-log/2026-W47.md](work-log/2026-W47.md), [work-log/2026-W48.md](work-log/2026-W48.md): change logs
+- [weekly-priorities/2026-W45.md](weekly-priorities/2026-W45.md), [weekly-priorities/2026-W46.md](weekly-priorities/2026-W46.md), [weekly-priorities/2026-W47.md](weekly-priorities/2026-W47.md), [weekly-priorities/2026-W48.md](weekly-priorities/2026-W48.md), [weekly-priorities/2026-W49.md](weekly-priorities/2026-W49.md): weekly goals
+- [work-log/2026-W45.md](work-log/2026-W45.md), [work-log/2026-W46.md](work-log/2026-W46.md), [work-log/2026-W47.md](work-log/2026-W47.md), [work-log/2026-W48.md](work-log/2026-W48.md), [work-log/2026-W49.md](work-log/2026-W49.md): change logs
 - [README.md](README.md): repo overview
 - [.claude/settings.json](.claude/settings.json): project settings (Miro plugin and n8n-mcp-skills plugin enabled)
 - [.mcp.json](.mcp.json): project MCP servers (n8n-mcp docs/validation, telemetry off; n8n instance-level MCP for valthebuilder.app.n8n.cloud, OAuth)
