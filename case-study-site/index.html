@@ -188,7 +188,7 @@ footer p{max-width:80ch}
     <h2>The company and the problem</h2>
     <p class="lead">The best time to sell payments to a lender is the week it gets licensed, before it picks a provider.</p>
     <p>Paystack is a Lagos-founded payments company, owned by Stripe since October 2020. It helps businesses in Africa accept payments online and in person, pay out, bill recurrently and verify customers, with per-transaction pricing and no monthly fee. It is live in Nigeria, Ghana, Kenya, South Africa and Côte d'Ivoire. <a href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/docs/research/company.md">Source</a></p>
-    <p>Small businesses can start accepting payments on their own "in just 30 minutes", in Paystack's words, so they don't need outbound. Mid-market and enterprise companies do: bigger volumes, more stakeholders and an incumbent to displace. I scoped the system to Nigerian mid-market and enterprise.</p>
+    <p>Small businesses can start accepting payments on their own "in just 30 minutes," in Paystack's words, so they don't need outbound. Mid-market and enterprise companies do: bigger volumes, more stakeholders and an incumbent to displace. I scoped the system to Nigerian mid-market and enterprise.</p>
     <p><b>The challenge:</b> reach the right companies at the moment they need payments infrastructure, without a sales team hand-checking hundreds of names.</p>
   </div>
 </section>
@@ -264,11 +264,17 @@ footer p{max-width:80ch}
       <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os"><b>Context OS</b><span>ICP, personas, positioning, signal matrix and the W1 workflow spec with approved copy (3 emails, 2 LinkedIn DMs).</span><em>GitHub repo</em></a>
       <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/clay-build/build-summary.md"><b>Clay tables</b><span>Exclusions, Lenders (526) and Contacts (21), with every gate as a free formula.</span><em>Build summary</em></a>
       <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md"><b>Clay Audience and Workflow</b><span>Segment "W1 · Lenders to enrich" and the published gateway check and routing workflow.</span><em>Build summary</em></a>
-      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/crm/crm-design.md"><b>HubSpot</b><span>Pipeline "Paystack Lenders (W1)", Interested reply to MQL, and SQL to deal.</span><em>CRM design</em></a>
+      <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/crm/crm-design.md"><b>HubSpot</b><span>Pipeline "Paystack Lenders (W1)," Interested reply to MQL, and SQL to deal.</span><em>CRM design</em></a>
       <a class="link reveal" href="https://github.com/V-OTIN/paystack-gtm-os/blob/main/n8n/clay-to-sheet.json"><b>n8n</b><span>"Paystack W1: Clay to Sheet" (published) and the reply triage prototype.</span><em>Workflow JSON</em></a>
       <a class="link reveal" href="https://miro.com/app/board/uXjVEOwCk1Y=/"><b>Whiteboard</b><span>The Week 1 design and the system as built, side by side.</span><em>Miro board</em></a>
     </div>
-    <!-- SCREENSHOTS: add figures here when ready (Clay Contacts, Audience and Workflow, HubSpot pipeline, n8n canvas, Leads Sheet) -->
+    <div class="shots">
+      <figure class="reveal" style="grid-column:1/-1"><img src="assets/shots/clay-contacts.jpg" width="1600" height="380" loading="lazy" alt="Clay Contacts table, Ready to send view: 8 contacts with company domain, cell D, readiness Warm and gateway status none detected. Names and job titles are blurred."><figcaption>Clay Contacts, Ready to send view: 8 contacts that passed every gate. Names and titles blurred.</figcaption></figure>
+      <figure class="reveal"><img src="assets/shots/clay-workbook.jpg" width="1600" height="736" loading="lazy" alt="Clay workbook map: Exclusions and Lenders tables, Senior Leaders source feeding the Contacts person table with the HTTP API column."><figcaption>The Clay workbook: Exclusions, Lenders, the people source and Contacts.</figcaption></figure>
+      <figure class="reveal"><img src="assets/shots/clay-workflow.jpg" width="1600" height="902" loading="lazy" alt="Clay Workflow W1 Lender gateway check and routing, live: segment trigger, BuiltWith enrichment, code step, route and three write-backs."><figcaption>The live Clay Workflow: segment, BuiltWith, classify, route, write back.</figcaption></figure>
+      <figure class="reveal"><img src="assets/shots/hubspot-pipeline.jpg" width="1600" height="902" loading="lazy" alt="HubSpot Paystack Lenders W1 pipeline board with six buyer-led stages and one test deal at Discovery held."><figcaption>HubSpot pipeline "Paystack Lenders (W1)," with the test deal created by Workflow 2.</figcaption></figure>
+      <figure class="reveal"><img src="assets/shots/n8n-clay-to-sheet.jpg" width="1600" height="708" loading="lazy" alt="n8n workflow Paystack W1 Clay to Sheet, published: webhook, check fields and score, route into hot, other and review, append to Leads tab."><figcaption>The published n8n workflow, with 29 executions on the trial.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -303,10 +309,10 @@ footer p{max-width:80ch}
       <div class="reveal">
         <h3>What broke, and the fix</h3>
         <ul>
-          <li><b>The AI guessed.</b> Claygent called a dead domain "high confidence". Tighter prompt plus a manual override column.</li>
-          <li><b>Booleans stored as text.</b> Clay kept true and false as text. Every formula now compares to the word "true".</li>
+          <li><b>The AI guessed.</b> Claygent called a dead domain "high confidence." Tighter prompt plus a manual override column.</li>
+          <li><b>Booleans stored as text.</b> Clay kept true and false as text. Every formula now compares to the word "true."</li>
           <li><b>Rows silently skipped.</b> Clay skipped contacts with an empty email. Only fit_score is required now, so n8n sees them and routes them to review.</li>
-          <li><b>n8n couldn't find the Sheet tab.</b> A typed name in "From list" mode. Switched to "By Name".</li>
+          <li><b>n8n couldn't find the Sheet tab.</b> A typed name in "From list" mode. Switched to "By Name."</li>
           <li><b>A manual edit undid an automation.</b> Re-enrolment was off in HubSpot, so no duplicate deal was made.</li>
         </ul>
       </div>

@@ -82,8 +82,8 @@ The system runs in three stages:
 |---|---|---|
 | Context OS | ICP, personas, positioning, signal matrix, W1 workflow spec with approved copy (3 emails, 2 LinkedIn DMs) | [GitHub repo](https://github.com/V-OTIN/paystack-gtm-os) |
 | Clay tables | Workbook "V1: Paystack · W1 FCCPC Approved Lenders": Exclusions, Lenders (526), Contacts (21) | [Build summary](https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/clay-build/build-summary.md) |
-| Clay Audience and Workflow | Segment "W1 · Lenders to enrich", Workflow "W1 · Lender gateway check and routing" (published) | [Build summary](https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md) |
-| HubSpot | Pipeline "Paystack Lenders (W1)", Workflow 1 (Interested reply → MQL), Workflow 2 (SQL → deal) | [CRM design](https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/crm/crm-design.md) |
+| Clay Audience and Workflow | Segment "W1 · Lenders to enrich," Workflow "W1 · Lender gateway check and routing" (published) | [Build summary](https://github.com/V-OTIN/paystack-gtm-os/blob/main/output/campaigns/fccpc-approved-lenders/audience-workflow/build-summary.md) |
+| HubSpot | Pipeline "Paystack Lenders (W1)," Workflow 1 (Interested reply → MQL), Workflow 2 (SQL → deal) | [CRM design](https://github.com/V-OTIN/paystack-gtm-os/blob/main/context/crm/crm-design.md) |
 | n8n | "Paystack W1: Clay to Sheet" (published), "Paystack replies: classify and route" (prototype) | [Workflow JSON](https://github.com/V-OTIN/paystack-gtm-os/blob/main/n8n/clay-to-sheet.json) |
 | Whiteboard | Design and as-built system side by side | [Miro board](https://miro.com/app/board/uXjVEOwCk1Y=/) |
 
@@ -119,7 +119,7 @@ SCREENSHOTS: Clay Contacts table, Audience segment and Workflow, HubSpot pipelin
 - **Claude Code as the builder.** It wrote the workflow specs, Clay build guides, n8n JSON and CRM design from the Context OS, and checked each n8n workflow before import.
 
 **What broke, and how I fixed it**
-- **The AI guessed.** Claygent called a dead domain "high confidence". I tightened the prompt and added a manual override column.
+- **The AI guessed.** Claygent called a dead domain "high confidence." I tightened the prompt and added a manual override column.
 - **Booleans stored as text.** Clay formulas stored true and false as text, so the logic broke. I now compare `String(x) === "true"` everywhere.
 - **The email waterfall stopped after one provider.** It needs its own auto-run switched on.
 - **Clay skipped rows with an empty email** ("Some inputs missing"). I made only fit_score a required input, so n8n receives those rows and routes them to review.
