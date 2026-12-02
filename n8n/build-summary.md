@@ -76,7 +76,7 @@ These values were chosen for the bootcamp build. They are not measured.
 | First real Clay row (score 85, email found) | hot, row in the Sheet | Clay status 200, n8n success, hot ✅ |
 | Real rows with score 60 and an email | other | other ✅ |
 | Real rows with no email | review | review, "Missing: email" ✅ |
-| All 21 Clay rows | 21 rows in the Sheet | 21 of 21 n8n runs succeeded ✅ |
+| All 21 Clay rows | 21 rows in the Sheet | 21 of 21 n8n runs succeeded, but only 10 rows landed at first: 15 rows arrived within two seconds and the parallel Sheets appends overwrote each other. The 11 missing rows were re-sent one at a time on 2 Dec ✅ |
 
 ## Funnel
 
@@ -100,6 +100,7 @@ Nothing. n8n is on the free trial (29 of 1,000 executions used), the fit_score f
 - **Clay skips a row when a required input is empty** ("Some inputs missing"). We turned off "required" on every tag except fit_score, so those rows still reach n8n and land in review.
 - **Clay's body check rejects a column tag with no quotes**, so fit_score is sent as text ("85") and n8n turns it back into a number.
 - **In n8n's Sheets node, use "By Name"** for the tab, or pick the tab again from the list after importing.
+- **"Success" in n8n is not proof the row landed.** Check the Sheet itself. Parallel Google Sheets appends can overwrite each other, so send Clay rows with a rate limit.
 - **Read the Executions tab first.** It showed exactly which node failed and why, every time.
 - **Keys and URLs stay out of the repo.** They live in n8n Credentials, the n8n nodes and the Clay column.
 

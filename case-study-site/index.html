@@ -313,6 +313,7 @@ footer p{max-width:80ch}
           <li><b>Booleans stored as text.</b> Clay kept true and false as text. Every formula now compares to the word "true."</li>
           <li><b>Rows silently skipped.</b> Clay skipped contacts with an empty email. Only fit_score is required now, so n8n sees them and routes them to review.</li>
           <li><b>n8n couldn't find the Sheet tab.</b> A typed name in "From list" mode. Switched to "By Name."</li>
+          <li><b>Parallel writes lost rows.</b> Clay sent 15 rows within two seconds. n8n reported every run as a success, but the simultaneous Google Sheets appends overwrote each other and only 10 of the 21 real rows landed. Found by checking the Sheet against n8n's run history, then re-sent the 11 missing rows one at a time.</li>
           <li><b>A manual edit undid an automation.</b> Re-enrolment was off in HubSpot, so no duplicate deal was made.</li>
         </ul>
       </div>
@@ -327,6 +328,7 @@ footer p{max-width:80ch}
       <li><span><b>Launch the sequence</b>Pick a sequencer, load the 8 send-ready contacts with the approved copy, and run an inbox placement test first.</span></li>
       <li><span><b>Make the signal always-on</b>A monthly n8n job snapshots the FCCPC register and sends only new names to Clay.</span></li>
       <li><span><b>Close the loop into HubSpot</b>Push hot rows in automatically, and let an AI reply classifier set the Reply class that triggers the MQL workflow.</span></li>
+      <li><span><b>Protect the Sheet from bursts</b>Set a rate limit on the Clay HTTP API column, or move the log to a store that handles parallel writes.</span></li>
       <li><span><b>Recover the review pile</b>Route the 11 contacts without an email to LinkedIn instead of dropping them.</span></li>
       <li><span><b>Reuse the pattern</b>The same registry build covers betting licences (NLRC, LSLGA) with only the source changed.</span></li>
       <li><span><b>Get the facts approved</b>The claims and the single proof name are approved for the bootcamp only. A real launch needs Paystack's sign-off.</span></li>

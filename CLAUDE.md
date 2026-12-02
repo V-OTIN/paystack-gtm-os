@@ -42,6 +42,7 @@ Outbound focus (decided 2026-11-12): Nigerian mid-market and enterprise.
 
 ### Case study (Week 5)
 - [output/case-study/paystack-w1-case-study.md](output/case-study/paystack-w1-case-study.md): GTM system case study draft (source for the landing page and the Google Doc copy "Week 5 Case Study: Paystack W1 GTM System (draft)")
+- [output/case-study/capstone-prep.md](output/case-study/capstone-prep.md): capstone prep pack (pitch, glossary, likely questions, recording script, demo plan, Q&A and community questions); Google Doc copy "Capstone Prep: Paystack W1 GTM System (Week 5 pack)"
 - [case-study-site/index.html](case-study-site/index.html): the case study landing page, live at https://paystack-gtm-case-study.vercel.app (Vercel project paystack-gtm-case-study; redeploy with `npx vercel deploy --prod` from case-study-site/)
 
 ### n8n

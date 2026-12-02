@@ -212,6 +212,7 @@ Every disqualify reason is stored, because the weekly loop reads it (step 11).
 | fit_score sent as text | Read as a number ("85" = 85); anything that is not a number from 0 to 100 goes to review |
 | Sheets error | The run fails and shows in n8n Executions; the Clay cell can be re-run |
 | Row sent twice | Appended twice (no de-duplication yet); run only empty rows in Clay |
+| Many rows at once | Parallel Sheets appends overwrite each other (15 rows in 2 seconds lost 11 on 2026-11-30, re-sent on 2026-12-02). Rate-limit the Clay HTTP API column |
 
 **Stack connection:** Clay (W1 Contacts) → n8n Cloud (webhook `clay-leads`, Code check, Switch) → Google Sheets (Leads tab). Tested 2026-11-30: 4 fake rows, then all 21 Contacts rows, every run succeeded.
 

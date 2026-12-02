@@ -124,6 +124,7 @@ SCREENSHOTS: Clay Contacts table, Audience segment and Workflow, HubSpot pipelin
 - **The email waterfall stopped after one provider.** It needs its own auto-run switched on.
 - **Clay skipped rows with an empty email** ("Some inputs missing"). I made only fit_score a required input, so n8n receives those rows and routes them to review.
 - **n8n couldn't find the Sheet tab** ("Sheet with ID Leads not found"). The node was set to "From list" with a typed name. Switching it to "By Name" fixed it.
+- **Parallel writes lost rows.** Clay sent 15 rows within two seconds. n8n reported every run as a success, but the simultaneous Google Sheets appends overwrote each other and only 10 of the 21 real rows landed. I found it by checking the Sheet against n8n's run history and re-sent the 11 missing rows one at a time.
 - **A manual edit undid an automation.** In HubSpot, setting the stage by hand reset a stage the workflow had just moved. Re-enrolment was off, so no duplicate deal was made, and I corrected the stage by hand.
 - **Clay's free plan has no sharing**, so the Clay builds are shown through screenshots and Loom walkthroughs.
 

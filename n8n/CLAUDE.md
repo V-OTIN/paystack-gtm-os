@@ -43,6 +43,7 @@ Claude writes importable workflow JSON into this folder. I paste it into n8n mys
 - Never publish (activate) a workflow. I do that myself.
 - For any AI node, use the exact model I name. If I have not named one, ask.
 - Missing data goes to review. Never score or route on a guess.
+- Parallel Google Sheets appends overwrite each other (15 rows in 2 s lost 11 on 2026-11-30). Rate-limit the Clay HTTP API column and check the Sheet, not only n8n "success".
 - Clay leaves empty cells out of the body: treat a missing key the same as an empty value.
 - In the Clay HTTP API body, turn off the "required" toggle on every tag except fit_score, or Clay skips rows with an empty email ("Some inputs missing").
 - fit_score must be a number from 0 to 100. Anything else goes to review.
